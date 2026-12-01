@@ -190,7 +190,7 @@
         };
 
         config {
-            display-name = "CONFIG";
+            display-name = "CFG";
             bindings = <
     &trans   &kp F1   &kp F2   &kp F3   &kp F4   &kp F5       &kp F6      &kp F7   &kp F8   &kp F9   &kp F10  &trans
     &trans   &trans   &trans   &trans   &trans   &sys_reset   &sys_reset  &trans   &trans   &kp F11  &kp F12  &trans
@@ -200,7 +200,7 @@
         };
 
         overlay {
-            display-name = "OVERLAY";
+            display-name = "MOD";
             bindings = <
     &trans   &trans      &trans        &trans     &trans       &trans        &trans    &trans    &trans  &trans    &trans        &trans
     &trans   &trans      &kp C_VOL_DN  &kp C_MUTE &kp C_VOL_UP &bt BT_NXT    &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT &kp MAC_LOCK  &trans
