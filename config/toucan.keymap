@@ -79,15 +79,22 @@
 #define POS_BSPC  40
 #define POS_CTRL  41
 
-/* One-line combo definition. All combos are base-layer only, 75 ms window. */
-#define COMBO_TIMEOUT 75
-#define COMBO(NAME, BINDING, KEYPOS) \
+/*
+ * One-line combo definitions. All combos are base-layer only.
+ * COMBO uses the default window; COMBO_T takes an explicit window in ms.
+ */
+#define COMBO_TIMEOUT        75
+#define COMBO_TIMEOUT_NUMBER 50  /* tighter: number pairs overlap common rolls (nu, ye) */
+
+#define COMBO_T(NAME, BINDING, KEYPOS, TIMEOUT) \
     combo_##NAME { \
-        timeout-ms = <COMBO_TIMEOUT>; \
+        timeout-ms = <TIMEOUT>; \
         key-positions = <KEYPOS>; \
         bindings = <BINDING>; \
         layers = <BASE>; \
     };
+#define COMBO(NAME, BINDING, KEYPOS) COMBO_T(NAME, BINDING, KEYPOS, COMBO_TIMEOUT)
+#define COMBO_NUM(NAME, BINDING, KEYPOS) COMBO_T(NAME, BINDING, KEYPOS, COMBO_TIMEOUT_NUMBER)
 
 /* macOS shortcuts */
 #define MAC_LOCK LG(LC(Q))
@@ -118,16 +125,16 @@
         COMBO(dquote,       &kp DQT,           POS_COMMA POS_DOT POS_SLASH)
 
         /* Numbers */
-        COMBO(n1,           &kp N1,            POS_Q POS_R)
-        COMBO(n2,           &kp N2,            POS_W POS_S)
-        COMBO(n3,           &kp N3,            POS_F POS_T)
-        COMBO(n4,           &kp N4,            POS_P POS_G)
-        COMBO(n5,           &kp N5,            POS_B POS_G)
-        COMBO(n6,           &kp N6,            POS_J POS_M)
-        COMBO(n7,           &kp N7,            POS_L POS_M)
-        COMBO(n8,           &kp N8,            POS_N POS_U)
-        COMBO(n9,           &kp N9,            POS_Y POS_E)
-        COMBO(n0,           &kp N0,            POS_SCLN POS_I)
+        COMBO_NUM(n1,       &kp N1,            POS_Q POS_R)
+        COMBO_NUM(n2,       &kp N2,            POS_W POS_S)
+        COMBO_NUM(n3,       &kp N3,            POS_F POS_T)
+        COMBO_NUM(n4,       &kp N4,            POS_P POS_G)
+        COMBO_NUM(n5,       &kp N5,            POS_B POS_G)
+        COMBO_NUM(n6,       &kp N6,            POS_J POS_M)
+        COMBO_NUM(n7,       &kp N7,            POS_L POS_M)
+        COMBO_NUM(n8,       &kp N8,            POS_N POS_U)
+        COMBO_NUM(n9,       &kp N9,            POS_Y POS_E)
+        COMBO_NUM(n0,       &kp N0,            POS_SCLN POS_I)
 
         /* Editing */
         COMBO(esc,          &kp ESC,           POS_R POS_S POS_T)
