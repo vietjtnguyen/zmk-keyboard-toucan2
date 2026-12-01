@@ -125,7 +125,13 @@
 #ifdef TOUCAN_WIN_MODE
             bindings = <&kp LG(TAB)>, <&kp LG(RIGHT)>, <&kp LG(D)>, <&kp LG(LEFT)>;
 #else
-            bindings = <&kp LC(LG(UP))>, <&kp LC(LG(RIGHT))>, <&kp LC(LG(DOWN))>, <&kp LC(LG(LEFT))>;
+            // macOS defaults, "natural" direction (content follows fingers):
+            //   swipe up    -> Ctrl-Up    (Mission Control)
+            //   swipe right -> Ctrl-Left  (Space to the left)
+            //   swipe down  -> F11        (Show Desktop)
+            //   swipe left  -> Ctrl-Right (Space to the right)
+            // If left/right feel reversed on hardware, swap the EAST and WEST bindings.
+            bindings = <&kp LC(UP)>, <&kp LC(LEFT)>, <&kp F11>, <&kp LC(RIGHT)>;
 #endif
         };
     };
@@ -147,7 +153,7 @@
         device = <&trackpad_split>;
         input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
-            layers = <1 2>;
+            layers = <3>;  // OVERLAY layer in config/toucan.keymap
             input-processors = <
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 20
