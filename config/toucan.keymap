@@ -153,8 +153,8 @@
 
         /* Control shortcuts */
         COMBO(ctrl_c,       &kp LC(C),         POS_X POS_C POS_D)
-        COMBO(ctrl_u,       &kp LC(U),         POS_I POS_E POS_SFT)
-        COMBO(ctrl_d,       &kp LC(D),         POS_R POS_S POS_SPC)
+        COMBO(ctrl_u,       &kp LC(U),         POS_I POS_E POS_BSPC)
+        COMBO(ctrl_d,       &kp LC(D),         POS_R POS_S POS_GUI)
 
         /* App / tab switching */
         COMBO(cmd_tab,      &kp LG(TAB),       POS_R POS_S POS_D)
