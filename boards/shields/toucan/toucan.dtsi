@@ -152,9 +152,8 @@
         status = "disabled";
         device = <&trackpad_split>;
         // Scroll speed: <&zip_scroll_scaler 1 N>, larger N = slower. Keep both N values in sync.
-        // Vertical scroll is flipped here (not via the driver's invert-scroll-y in
-        // toucan_right.overlay) so the change only requires reflashing the left half.
-        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 40>, <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
+        // Two-finger scroll direction comes from the driver (invert-scroll-y in toucan_right.overlay).
+        input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 40>, <&zip_zoom_mapper>, <&is_touching_processor>, <&swipe_button_mapper>;
         scroller {
             layers = <3>;  // OVERLAY layer in config/toucan.keymap
             input-processors = <
