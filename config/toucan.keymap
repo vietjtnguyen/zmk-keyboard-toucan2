@@ -139,8 +139,8 @@
         /* Editing */
         COMBO(esc,          &kp ESC,           POS_R POS_S POS_T)
         COMBO(tab,          &kp TAB,           POS_Q POS_W POS_S)
-        COMBO(enter,        &kp RET,           POS_N POS_E POS_SFT)
-        COMBO(shift_enter,  &kp LS(RET),       POS_O POS_N POS_SFT)
+        COMBO(enter,        &kp RET,           POS_N POS_E POS_BSPC)
+        COMBO(shift_enter,  &kp LS(RET),       POS_N POS_E POS_SFT)
         COMBO(bspc,         &kp BSPC,          POS_Y POS_SCLN POS_E)
         COMBO(del,          &kp DEL,           POS_O POS_I POS_COMMA)
         COMBO(alt_bspc,     &kp LA(BSPC),      POS_BSPC POS_O)
